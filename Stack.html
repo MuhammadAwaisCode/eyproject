@@ -1,0 +1,197 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stack - DSA Learning Center</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background:#f4f6f9;
+    color:#333;
+    margin:0;
+}
+
+header {
+    background:#1E3A8A;
+    color:#fff;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav a {
+    color:#fff;
+    margin-left:20px;
+    text-decoration:none;
+    font-weight:600;
+}
+nav a:hover {
+    text-decoration:underline;
+}
+
+main {
+    padding:40px;
+    max-width:900px;
+    margin:auto;
+}
+
+section {
+    margin-bottom:40px;
+}
+
+h2 {
+    color:#1E3A8A;
+    margin-bottom:10px;
+}
+
+pre {
+    background:#eaeaea;
+    padding:15px;
+    border-radius:8px;
+    overflow-x:auto;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+table, th, td {
+    border:1px solid #ccc;
+}
+
+th, td {
+    padding:10px;
+    text-align:left;
+}
+
+button {
+    background:linear-gradient(45deg,#1E3A8A,#3b5edd);
+    color:#fff;
+    padding:12px 26px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:600;
+    transition:all 0.3s ease;
+}
+
+button:hover {
+    transform:translateY(-2px);
+    box-shadow:0 6px 15px rgba(0,0,0,0.2);
+}
+
+footer {
+    background:#1E3A8A;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+}
+
+.operation {
+    background:#fff;
+    border-radius:8px;
+    padding:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Center visualization button */
+.visualization-box {
+    text-align:center;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>DSA Learning Center</h1>
+    <nav>
+        <a href="Dashboard.html">Dashboard</a>
+    </nav>
+</header>
+
+<main>
+
+<section>
+<h2>Definition</h2>
+<p>
+Stack is a linear data structure which follows the <strong>Last In First Out (LIFO)</strong> principle.
+The last element inserted is the first one to be removed.
+</p>
+</section>
+
+<section>
+<h2>Code Example</h2>
+<pre>
+// Stack in C++
+#include &lt;stack&gt;
+stack&lt;int&gt; s;
+
+s.push(10);   // Insert
+s.push(20);
+s.pop();      // Remove top
+
+int top = s.top(); // Access top element
+</pre>
+</section>
+
+<section>
+<h2>Operations</h2>
+<div class="operation">
+<ul>
+    <li><strong>Push:</strong> Insert element at the top of stack.</li>
+    <li><strong>Pop:</strong> Remove the top element from stack.</li>
+    <li><strong>Peek / Top:</strong> View the top element without removing it.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>Advantages & Disadvantages</h2>
+<ul>
+<li><strong>Advantages:</strong> Simple, fast operations, memory efficient.</li>
+<li><strong>Disadvantages:</strong> Limited access (only top element).</li>
+</ul>
+</section>
+
+<section>
+<h2>Use Cases</h2>
+<p>
+Used in function calls, undo/redo operations, expression evaluation,
+browser history, recursion handling.
+</p>
+</section>
+
+<section>
+<h2>Time Complexity</h2>
+<table>
+<tr><th>Operation</th><th>Time Complexity</th></tr>
+<tr><td>Push</td><td>O(1)</td></tr>
+<tr><td>Pop</td><td>O(1)</td></tr>
+<tr><td>Peek</td><td>O(1)</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Visualization</h2>
+<div class="visualization-box">
+    <button onclick="window.location='StackVisualization.html'">
+        ▶ Open Stack Visualization
+    </button>
+</div>
+</section>
+
+</main>
+
+<footer>
+&copy; 2026 DSA Learning Center. All rights reserved.
+</footer>
+
+</body>
+</html>

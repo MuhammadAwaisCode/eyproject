@@ -1,0 +1,301 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Learning Center Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* ---------- Header ---------- */
+header {
+    background: linear-gradient(90deg, #1E3A8A, #5B21B6);
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* ---------- User Area ---------- */
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-area button {
+    background: white;
+    color: #1E3A8A;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.user-area button:hover {
+    background: #e0e7ff;
+}
+
+/* ---------- User Profile ---------- */
+.user-profile {
+    display: none;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Circle Avatar */
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #fff;
+    color: #1E3A8A;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.username {
+    font-weight: 600;
+}
+
+/* ---------- Search Bar ---------- */
+.search-container {
+    padding: 20px 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.search-container input {
+    width: 350px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.search-container input:focus {
+    border-color: #1E3A8A;
+    box-shadow: 0 0 5px rgba(30,58,138,0.5);
+}
+
+/* ---------- Main ---------- */
+main {
+    padding: 0 40px 40px;
+}
+
+/* ---------- Cards ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+    color: #1E3A8A;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    background: #1E3A8A;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .search-container input {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ---------- Header ---------- -->
+<header>
+    <h1>DSA Learning Center</h1>
+
+    <div class="user-area">
+        <!-- Login/Register -->
+       <button id="loginBtn" onclick="login()">Login</button>
+        <button id="registerBtn" onclick="register()">Register</button>
+
+        <!-- Logged-in Profile -->
+        <div class="user-profile" id="userProfile">
+            <div class="avatar" id="avatar"></div>
+            <span class="username" id="userName"></span>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+</header>
+
+<!-- ---------- Search ---------- -->
+<div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search topics...">
+</div>
+
+<!-- ---------- Main ---------- -->
+<main>
+<div class="cards">
+
+    <div class="card" data-topic="Bubble Sort" onclick="window.location='bubbleSort.html'">
+        <h3>Bubble Sort</h3>
+        <p>Learn Bubble Sort step by step with visualization.</p>
+    </div>
+
+    <div class="card" data-topic="Insertion Sort" onclick="window.location='insertionSort.html'">
+        <h3>Insertion Sort</h3>
+        <p>Understand insertion-based sorting clearly.</p>
+    </div>
+
+    <div class="card" data-topic="Selection Sort" onclick="window.location='selectionSort.html'">
+        <h3>Selection Sort</h3>
+        <p>Explore selection-based sorting technique.</p>
+    </div>
+
+    <div class="card" data-topic="Merge Sort" onclick="window.location='mergeSort.html'">
+        <h3>Merge Sort</h3>
+        <p>Divide and conquer sorting algorithm.</p>
+    </div>
+
+    <div class="card" data-topic="Stack" onclick="window.location='stack.html'">
+        <h3>Stack</h3>
+        <p>Push and Pop operations.</p>
+    </div>
+
+    <div class="card" data-topic="Queue" onclick="window.location='queue.html'">
+        <h3>Queue</h3>
+        <p>Enqueue and Dequeue operations.</p>
+    </div>
+
+    <div class="card" data-topic="Linked List" onclick="window.location='linkedList.html'">
+        <h3>Linked List</h3>
+        <p>Insertion and deletion techniques.</p>
+    </div>
+
+    <div class="card" data-topic="Tree" onclick="window.location='tree.html'">
+        <h3>Tree</h3>
+        <p>Hierarchical structures.</p>
+    </div>
+    
+    <div class="card" data-topic="Graph" onclick="window.location='graph.html'">
+        <h3>Graph</h3>
+        <p>Nodes and edges.</p>
+    </div>
+
+</div>
+</main>
+
+<!-- ---------- Footer ---------- -->
+<footer>
+    &copy; 2026 DSA Learning Center. All rights reserved.
+</footer>
+
+<!-- ---------- Scripts ---------- -->
+<script>
+
+/* Search */
+const searchInput = document.getElementById('searchInput');
+const cards = document.querySelectorAll('.card');
+
+searchInput.addEventListener('input', () => {
+    const filter = searchInput.value.toLowerCase();
+    cards.forEach(card => {
+        card.style.display = card.dataset.topic.toLowerCase().includes(filter) ? 'flex' : 'none';
+    });
+});
+
+/* User System */
+const loginBtn = document.getElementById('loginBtn');
+const registerBtn = document.getElementById('registerBtn');
+const userProfile = document.getElementById('userProfile');
+const userNameSpan = document.getElementById('userName');
+const avatar = document.getElementById('avatar');
+
+function login() {
+    localStorage.setItem('fullname', 'Maaz Ali');
+    updateUI();
+}
+
+function register() {
+    localStorage.setItem('fullname', 'New User');
+    updateUI();
+}
+
+function logout() {
+    localStorage.removeItem('fullname');
+    location.reload();
+}
+
+function updateUI() {
+    const fullName = localStorage.getItem('fullname');
+    if (fullName) {
+        const names = fullName.split(' ');
+        const initials = names[0][0] + (names[1] ? names[1][0] : '');
+        avatar.textContent = initials.toUpperCase();
+        userNameSpan.textContent = fullName;
+
+        loginBtn.style.display = 'none';
+        registerBtn.style.display = 'none';
+        userProfile.style.display = 'flex';
+    }
+}
+
+updateUI();
+</script>
+
+
+</body>
+</html>

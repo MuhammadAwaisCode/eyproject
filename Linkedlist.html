@@ -1,0 +1,96 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linked List - DSA Learning Center</title>
+<style>
+body { font-family: 'Segoe UI', sans-serif; background:#f4f6f9; color:#333; margin:0; }
+header { background:#1E3A8A; color:#fff; padding:20px 40px; display:flex; justify-content:space-between; }
+nav a { color:#fff; margin-left:20px; text-decoration:none; }
+nav a:hover { text-decoration:underline; }
+main { padding:40px; max-width:900px; margin:auto; }
+section { margin-bottom:40px; }
+h2 { color:#1E3A8A; margin-bottom:10px; }
+pre { background:#eaeaea; padding:15px; border-radius:8px; overflow-x:auto; }
+table { width:100%; border-collapse:collapse; margin-top:10px; }
+table, th, td { border:1px solid #ccc; }
+th, td { padding:10px; text-align:left; }
+button { background:#1E3A8A; color:#fff; padding:10px 20px; border:none; border-radius:6px; cursor:pointer; }
+button:hover { background:#3b5edd; }
+footer { background:#1E3A8A; color:#fff; text-align:center; padding:20px; }
+.operation { background:#fff; border-radius:8px; padding:15px; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+</style>
+</head>
+<body>
+<header>
+<h1>DSA Learning Center</h1>
+<nav><a href="Dashboard.html">Dashboard</a></nav>
+</header>
+<main>
+<section>
+<h2>Definition</h2>
+<p>A Linked List is a linear data structure where each element (node) contains data and a reference (link) to the next node in the sequence.</p>
+</section>
+<section>
+<h2>Code Example</h2>
+<pre>
+// Linked List in C++
+struct Node {
+    int data;
+    Node* next;
+};
+Node* head = nullptr;
+Node* newNode = new Node{10, nullptr};
+newNode->next = head;
+head = newNode;
+</pre>
+</section>
+<section>
+<h2>Operations</h2>
+<div class="operation">
+<h3>Insertion</h3>
+<ul>
+<li>At Front: Make new node point to head and update head.</li>
+<li>At End: Traverse to last node and append new node.</li>
+<li>At Specific Position: Traverse to position and insert node.</li>
+</ul>
+<h3>Deletion</h3>
+<ul>
+<li>At Front: Update head to next node and delete first node.</li>
+<li>At End: Traverse to second-last node and remove last node.</li>
+<li>At Specific Position: Traverse to node before position, update link, delete target node.</li>
+</ul>
+</div>
+</section>
+<section>
+<h2>Advantages & Disadvantages</h2>
+<ul>
+<li><strong>Advantages:</strong> Dynamic size, easy insertion/deletion.</li>
+<li><strong>Disadvantages:</strong> Extra memory for pointers, no random access.</li>
+</ul>
+</section>
+<section>
+<h2>Use Cases</h2>
+<p>Used in dynamic memory allocation, stacks/queues, adjacency lists in graphs, and efficient insertions/deletions.</p>
+</section>
+<section>
+<h2>Time Complexity</h2>
+<table>
+<tr><th>Operation</th><th>Time Complexity</th></tr>
+<tr><td>Insert at Front</td><td>O(1)</td></tr>
+<tr><td>Insert at End/Position</td><td>O(n)</td></tr>
+<tr><td>Delete at Front</td><td>O(1)</td></tr>
+<tr><td>Delete at End/Position</td><td>O(n)</td></tr>
+</table>
+</section>
+<section>
+<h2>Visualization</h2>
+<button onclick="window.location='linkedListVisualization.html'">
+        Open linked List Visualization 
+    </button>
+</section>
+</main>
+<footer>&copy; 2026 DSA Learning Center. All rights reserved.</footer>
+</body>
+</html>
+

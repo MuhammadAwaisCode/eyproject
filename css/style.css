@@ -1,0 +1,199 @@
+/* ======================= */
+/*       Global Reset      */
+/* ======================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* ======================= */
+/*       Body & Container  */
+/* ======================= */
+body {
+    background: url("images/bg.jpg") no-repeat center/cover;
+    height: 100vh;
+    transition: 0.4s;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* ======================= */
+/*       Login / Register Box */
+/* ======================= */
+.login-box {
+    background: rgba(255,255,255,0.95);
+    padding: 30px 25px;
+    width: 360px; /* slightly wider for extra fields */
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    animation: fade 0.8s ease;
+    text-align: center;
+}
+
+@keyframes fade {
+    from {opacity:0; transform: translateY(20px);}
+    to {opacity:1;}
+}
+
+.login-box h2 {
+    margin-bottom: 25px;
+    font-size: 24px;
+    font-weight: 600;
+    color: #1f2933;
+}
+
+/* ======================= */
+/*       Input Fields       */
+/* ======================= */
+input {
+    width: 100%;
+    padding: 12px 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+/* For password toggle icon */
+.password-box {
+    position: relative;
+}
+
+.eye {
+    width: 20px;
+    position: absolute;
+    right: 10px;
+    top: 12px;
+    cursor: pointer;
+}
+
+/* ======================= */
+/*       Buttons            */
+/* ======================= */
+button {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+/* ======================= */
+/*       Avatar Selection   */
+/* ======================= */
+.avatars {
+    display: flex;
+    justify-content: center;
+    margin: 12px 0;
+}
+
+.avatars img {
+    width: 55px;
+    margin: 5px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.avatars img:hover,
+.avatars img.selected {
+    transform: scale(1.2);
+    border: 2px solid #2563eb;
+}
+
+/* ======================= */
+/*       Paragraphs & Links */
+/* ======================= */
+p {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+p a {
+    text-decoration: none;
+    color: #2563eb;
+}
+
+p a:hover {
+    text-decoration: underline;
+}
+
+/* ======================= */
+/*       Dark Mode          */
+/* ======================= */
+.dark {
+    background: #111;
+}
+
+.dark .login-box {
+    background: #1f2933;
+    color: white;
+}
+
+.dark input {
+    background: #111;
+    color: white;
+    border: 1px solid #444;
+}
+
+.dark p a {
+    color: #60a5fa;
+}
+
+/* Dark mode toggle button */
+.dark-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    border: none;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* ======================= */
+/*       Responsive         */
+/* ======================= */
+@media (max-width: 400px) {
+    .login-box {
+        width: 90%;
+        padding: 20px;
+    }
+    .avatars img {
+        width: 45px;
+    }
+    button {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+/* ======================= */
+/*       Error Messages     */
+/* ======================= */
+.error {
+    color: red;              /* Text color red */
+    font-size: 0.85em;       /* Slightly smaller text */
+    margin-top: 2px;         /* Small space above */
+    display: block;          /* Make it appear below input */
+}
+
+.invalid {
+    border: 1px solid red;   /* Red border for invalid input */
+}
+

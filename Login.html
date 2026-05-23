@@ -1,0 +1,32 @@
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<button class="dark-btn" onclick="toggleDark()">🌙</button>
+
+<div class="container">
+   <form class="login-box" id="loginForm" action="php/Login.php" method="POST" onsubmit="return validateLogin()">
+    <h2>Official Login</h2>
+
+    <input type="email" name="email" id="username" placeholder="Email">
+    <span class="error" id="usernameError"></span>
+
+    <div class="password-box">
+        <input type="password" name="password" id="password" placeholder="Password">
+        <img src="icons/eye-close.png" id="eyeIcon" class="eye" onclick="togglePassword()">
+    </div>
+    <span class="error" id="passwordError"></span>
+
+    <button type="submit">Login</button>
+
+    <p>No account? <a href="Register.html">Register</a></p>
+</form>
+
+</div>
+
+<script src="js/Login.js"></script>
+</body>
+</html>

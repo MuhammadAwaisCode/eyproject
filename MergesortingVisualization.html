@@ -1,0 +1,304 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merge Sort Visualization - DSA Learning Center</title>
+
+<style>
+body { font-family:'Segoe UI',sans-serif; margin:0; background:#f4f6f9; color:#333; }
+
+header {
+    background:#1E3A8A;
+    color:#fff;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav a {
+    color:#fff;
+    margin-left:20px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+main {
+    max-width:1000px;
+    margin:auto;
+    padding:40px;
+}
+
+h2 { color:#1E3A8A; }
+
+#arrayContainer {
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    height:300px;
+    margin-top:30px;
+}
+
+.bar {
+    margin:0 5px;
+    background:linear-gradient(45deg,#1E3A8A,#3b5edd);
+    width:30px;
+    border-radius:8px;
+    transition:all 0.4s ease;
+    position:relative;
+    color:white;
+    text-align:center;
+}
+
+.bar::after {
+    content: attr(data-value);
+    position:absolute;
+    top:-25px;
+    left:50%;
+    transform:translateX(-50%);
+    font-weight:bold;
+    color:#1E3A8A;
+}
+
+.controls {
+    margin-top:20px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.controls button, .controls input {
+    padding:10px;
+    border-radius:6px;
+    border:none;
+}
+
+.controls button {
+    background:#1E3A8A;
+    color:white;
+    cursor:pointer;
+}
+
+.controls button:hover {
+    background:#3b5edd;
+}
+
+.controls input {
+    border:1px solid #ccc;
+    width:220px;
+}
+
+.codeContainer {
+    background:#eaeaea;
+    padding:20px;
+    border-radius:8px;
+    margin-top:30px;
+    font-family:monospace;
+}
+
+.codeLine { padding:4px; }
+.codeLine.active { background:#ffeb3b; }
+
+#infoBox {
+    margin-top:20px;
+    padding:15px;
+    background:#fff;
+    border-radius:8px;
+    display:flex;
+    gap:30px;
+    font-weight:bold;
+    color:#1E3A8A;
+}
+
+#sortedArrayDisplay {
+    margin-top:20px;
+    font-weight:bold;
+    color:#045319;
+}
+
+footer {
+    background:#1E3A8A;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>DSA Learning Center - Merge Sort Visualization</h1>
+    <nav><a href="Dashboard.html">Dashboard</a></nav>
+</header>
+
+<main>
+
+<h2>Merge Sort Visualization</h2>
+
+<p>Enter your array or generate a random one:</p>
+
+<div class="controls">
+    <input type="text" id="userArrayInput" placeholder="e.g., 9,4,7,2,5">
+    <button onclick="generateArray()">Generate Random Array</button>
+    <button onclick="loadUserArray()">Use This Array</button>
+    <button onclick="startVisualization()">Start Visualization</button>
+    <button onclick="stopVisualization()">Stop Visualization</button>
+</div>
+
+<div id="arrayContainer"></div>
+
+<div id="infoBox">
+    <div>Comparisons: <span id="comparisons">0</span></div>
+    <div>Merges: <span id="merges">0</span></div>
+</div>
+
+<h2>Algorithm Code</h2>
+<div class="codeContainer">
+    <div class="codeLine">mergeSort(arr)</div>
+    <div class="codeLine"> if size &gt; 1</div>
+    <div class="codeLine">  divide array</div>
+    <div class="codeLine">  mergeSort(left)</div>
+    <div class="codeLine">  mergeSort(right)</div>
+    <div class="codeLine">  merge(left, right)</div>
+</div>
+
+<div id="sortedArrayDisplay"></div>
+
+</main>
+
+<footer>&copy; 2026 DSA Learning Center. All rights reserved.</footer>
+
+<script>
+let array = [];
+let comparisons = 0;
+let merges = 0;
+let stopFlag = false;
+
+const arrayContainer = document.getElementById('arrayContainer');
+const comparisonsSpan = document.getElementById('comparisons');
+const mergesSpan = document.getElementById('merges');
+const codeLines = document.querySelectorAll('.codeLine');
+const sortedDisplay = document.getElementById('sortedArrayDisplay');
+
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+function updateInfo(){
+    comparisonsSpan.textContent = comparisons;
+    mergesSpan.textContent = merges;
+}
+
+function highlightLine(i){
+    codeLines.forEach(line=>line.classList.remove('active'));
+    if(i!==null) codeLines[i].classList.add('active');
+}
+
+function stopVisualization(){
+    stopFlag = true;
+}
+
+function generateArray(){
+    stopVisualization();
+    array = [];
+    arrayContainer.innerHTML='';
+    sortedDisplay.innerHTML='';
+    comparisons=0; merges=0; updateInfo();
+    stopFlag=false;
+
+    for(let i=0;i<8;i++){
+        let val = Math.floor(Math.random()*90)+10;
+        array.push(val);
+        createBar(val);
+    }
+}
+
+function loadUserArray(){
+    stopVisualization();
+    let input = document.getElementById('userArrayInput').value;
+    if(!input) return alert('Enter valid array');
+    array = input.split(',').map(x=>parseInt(x.trim())).filter(x=>!isNaN(x));
+
+    arrayContainer.innerHTML='';
+    sortedDisplay.innerHTML='';
+    comparisons=0; merges=0; updateInfo();
+    stopFlag=false;
+
+    array.forEach(createBar);
+}
+
+function createBar(value){
+    const bar = document.createElement('div');
+    bar.className='bar';
+    bar.style.height=value*2+'px';
+    bar.setAttribute('data-value',value);
+    arrayContainer.appendChild(bar);
+}
+
+async function mergeSort(arr, start){
+    if(stopFlag || arr.length<=1) return arr;
+
+    highlightLine(1);
+    await sleep(400);
+    if(stopFlag) return arr;
+
+    let mid = Math.floor(arr.length/2);
+    highlightLine(2);
+    await sleep(400);
+
+    highlightLine(3);
+    let left = await mergeSort(arr.slice(0,mid), start);
+    highlightLine(4);
+    let right = await mergeSort(arr.slice(mid), start+mid);
+
+    highlightLine(5);
+    return await merge(left,right,start);
+}
+
+async function merge(left,right,start){
+    if(stopFlag) return left.concat(right);
+
+    let result=[];
+    let i=0,j=0;
+
+    while(i<left.length && j<right.length){
+        if(stopFlag) return result.concat(left.slice(i)).concat(right.slice(j));
+        comparisons++;
+        updateInfo();
+        await sleep(400);
+
+        if(left[i]<right[j]) result.push(left[i++]);
+        else result.push(right[j++]);
+    }
+
+    result = result.concat(left.slice(i)).concat(right.slice(j));
+    merges++;
+    updateInfo();
+
+    const bars = document.querySelectorAll('.bar');
+    for(let k=0;k<result.length;k++){
+        if(stopFlag) return result;
+        bars[start+k].style.height=result[k]*2+'px';
+        bars[start+k].setAttribute('data-value',result[k]);
+        await sleep(200);
+    }
+
+    return result;
+}
+
+async function startVisualization(){
+    if(array.length===0) return alert('Array empty');
+    stopFlag=false;
+    comparisons=0; merges=0; updateInfo();
+    await mergeSort(array,0);
+
+    highlightLine(null);
+    if(!stopFlag){
+        sortedDisplay.innerHTML=`Array Sorted: [ ${array.join(', ')} ]`;
+        alert('Merge Sort Completed!');
+    }
+}
+</script>
+
+</body>
+</html>

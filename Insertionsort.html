@@ -1,0 +1,237 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insertion Sort - DSA Learning Center</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background:#f4f6f9;
+    color:#333;
+    margin:0;
+}
+
+header {
+    background:#1E3A8A;
+    color:#fff;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav a {
+    color:#fff;
+    margin-left:20px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+nav a:hover { text-decoration:underline; }
+
+main {
+    padding:40px;
+    max-width:900px;
+    margin:auto;
+}
+
+section { margin-bottom:40px; }
+
+h2 {
+    color:#1E3A8A;
+    margin-bottom:10px;
+}
+
+pre {
+    background:#eaeaea;
+    padding:15px;
+    border-radius:8px;
+    overflow-x:auto;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+table, th, td {
+    border:1px solid #ccc;
+}
+
+th, td {
+    padding:10px;
+    text-align:left;
+}
+
+button {
+    background:#1E3A8A;
+    color:#fff;
+    padding:12px 25px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+button:hover { background:#3b5edd; }
+
+footer {
+    background:#1E3A8A;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+}
+
+.operation {
+    background:#fff;
+    border-radius:10px;
+    padding:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.operation h3 {
+    color:#3b5edd;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>DSA Learning Center</h1>
+    <nav>
+        <a href="Dashboard.html">Dashboard</a>
+    </nav>
+</header>
+
+<main>
+
+<!-- Definition -->
+<section>
+<h2>Definition</h2>
+<p>
+Insertion Sort is a simple comparison-based sorting algorithm that builds the final sorted array
+one element at a time. It works the way we sort playing cards in our hands.
+</p>
+</section>
+
+<!-- Code -->
+<section>
+<h2>Code Example (C++)</h2>
+<pre>
+// Insertion Sort in C++
+void insertionSort(int arr[], int n) {
+    for(int i = 1; i < n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+        while(j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+        arr[j + 1] = key;
+    }
+}
+</pre>
+</section>
+
+<!-- Operations / Working Mechanism -->
+<section>
+<h2>Operations (Working Mechanism)</h2>
+
+<div class="operation">
+
+<h3>1. Divide the Array Conceptually</h3>
+<p>
+Insertion Sort divides the array into two parts:
+<strong>Sorted part</strong> (initially containing the first element) and
+<strong>Unsorted part</strong> (remaining elements).
+</p>
+
+<h3>2. Pick the Next Element (Key)</h3>
+<p>
+The first element of the unsorted part is selected as the <strong>key</strong>.
+This element is the one to be inserted into the correct position in the sorted part.
+</p>
+
+<h3>3. Compare with Sorted Elements</h3>
+<p>
+The key is compared with elements in the sorted part from right to left.
+Each element larger than the key is shifted one position to the right.
+</p>
+
+<h3>4. Shift Elements</h3>
+<p>
+Instead of swapping, elements are shifted to create space for the key.
+This reduces unnecessary swaps and keeps the algorithm stable.
+</p>
+
+<h3>5. Insert the Key</h3>
+<p>
+Once the correct position is found, the key is inserted into that position.
+Now the sorted part grows by one element.
+</p>
+
+<h3>6. Repeat for Remaining Elements</h3>
+<p>
+Steps 2–5 are repeated until all elements from the unsorted part
+are inserted into the sorted part.
+</p>
+
+<h3>7. Completion</h3>
+<p>
+When the loop finishes, all elements are placed correctly,
+and the array becomes fully sorted.
+</p>
+
+</div>
+</section>
+
+<!-- Advantages -->
+<section>
+<h2>Advantages & Disadvantages</h2>
+<ul>
+<li><strong>Advantages:</strong> Simple, stable sorting algorithm, very efficient for small or nearly sorted datasets.</li>
+<li><strong>Disadvantages:</strong> Inefficient for large datasets due to O(n²) time complexity.</li>
+</ul>
+</section>
+
+<!-- Use Cases -->
+<section>
+<h2>Use Cases</h2>
+<p>
+Insertion Sort is commonly used when the dataset is small,
+partially sorted, or when stability is required.
+</p>
+</section>
+
+<!-- Time Complexity -->
+<section>
+<h2>Time Complexity</h2>
+<table>
+<tr><th>Case</th><th>Time Complexity</th></tr>
+<tr><td>Best Case</td><td>O(n)</td></tr>
+<tr><td>Average Case</td><td>O(n²)</td></tr>
+<tr><td>Worst Case</td><td>O(n²)</td></tr>
+</table>
+</section>
+
+<!-- Visualization -->
+<section>
+<h2>Visualization</h2>
+<button onclick="window.location='InsertionsortingVisualization.html'">
+    Open Visualization
+</button>
+</section>
+
+</main>
+
+<footer>
+&copy; 2026 DSA Learning Center. All rights reserved.
+</footer>
+
+</body>
+</html>
+

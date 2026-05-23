@@ -1,0 +1,86 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Queue - DSA Learning Center</title>
+<style>
+body { font-family: 'Segoe UI', sans-serif; background:#f4f6f9; color:#333; margin:0; }
+header { background:#1E3A8A; color:#fff; padding:20px 40px; display:flex; justify-content:space-between; }
+nav a { color:#fff; margin-left:20px; text-decoration:none; }
+nav a:hover { text-decoration:underline; }
+main { padding:40px; max-width:900px; margin:auto; }
+section { margin-bottom:40px; }
+h2 { color:#1E3A8A; margin-bottom:10px; }
+pre { background:#eaeaea; padding:15px; border-radius:8px; overflow-x:auto; }
+table { width:100%; border-collapse:collapse; margin-top:10px; }
+table, th, td { border:1px solid #ccc; }
+th, td { padding:10px; text-align:left; }
+button { background:#1E3A8A; color:#fff; padding:10px 20px; border:none; border-radius:6px; cursor:pointer; }
+button:hover { background:#3b5edd; }
+footer { background:#1E3A8A; color:#fff; text-align:center; padding:20px; }
+.operation { background:#fff; border-radius:8px; padding:15px; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+</style>
+</head>
+<body>
+<header>
+<h1>DSA Learning Center</h1>
+<nav><a href="Dashboard.html">Dashboard</a></nav>
+</header>
+<main>
+<section>
+<h2>Definition</h2>
+<p>Queue is a linear data structure which follows First In First Out (FIFO) principle. The first element inserted is the first one to be removed.</p>
+</section>
+<section>
+<h2>Code Example</h2>
+<pre>
+// Queue in C++
+#include <queue>
+queue<int> q;
+q.push(10); // enqueue
+q.push(20);
+q.pop();    // dequeue
+int front = q.front(); // access front
+int back = q.back();   // access back
+</pre>
+</section>
+<section>
+<h2>Operations</h2>
+<div class="operation">
+<ul>
+<li>Enqueue: Insert element at rear.</li>
+<li>Dequeue: Remove element from front.</li>
+<li>Front/Back: Access first and last element.</li>
+</ul>
+</div>
+</section>
+<section>
+<h2>Advantages & Disadvantages</h2>
+<ul>
+<li><strong>Advantages:</strong> Simple, preserves order, supports scheduling and buffering.</li>
+<li><strong>Disadvantages:</strong> Limited access (can only access front/rear).</li>
+</ul>
+</section>
+<section>
+<h2>Use Cases</h2>
+<p>Used in CPU scheduling, task scheduling, print queues, and buffering data streams.</p>
+</section>
+<section>
+<h2>Time Complexity</h2>
+<table>
+<tr><th>Operation</th><th>Time Complexity</th></tr>
+<tr><td>Enqueue</td><td>O(1)</td></tr>
+<tr><td>Dequeue</td><td>O(1)</td></tr>
+<tr><td>Access Front/Back</td><td>O(1)</td></tr>
+</table>
+</section>
+<section>
+<h2>Visualization</h2>
+<button onclick="window.location='QueueVisualization.html'">
+        ▶ Open Queue Visualization
+    </button>
+</section>
+</main>
+<footer>&copy; 2026 DSA Learning Center. All rights reserved.</footer>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+   <form class="login-box" id="registerForm" 
+      action="php/Register.php" 
+      method="POST" 
+      enctype="multipart/form-data" 
+      onsubmit="return validateRegister()">
+    <h2>Create Account</h2>
+    <input type="text" name="name" id="name" placeholder="Full Name (Max 30 letters)" maxlength="30" >
+    <input type="email" name="email" id="email" placeholder="Email (e.g., user_name@gmail.com)" >
+    <input type="password" name="password" id="password" placeholder="Password" >
+    <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Confirm Password" >
+    <input type="date" name="dob" id="dob" placeholder="Date of Birth">
+    <input type="text" name="phone" id="phone" placeholder="Phone Number (11 digits)" maxlength="11" >
+    <input type="text" name="cnic" id="cnic" placeholder="CNIC (13 digits)" maxlength="16">
+    <input type="hidden" name="avatar" id="avatarInput"> <!-- hidden field to store avatar -->
+    <h4>Select Avatar</h4>
+    <div class="avatars">
+        <img src="image/Avatar 1.png" onclick="selectAvatar(this)">
+        <img src="image/Avatar 2.png" onclick="selectAvatar(this)">
+        <img src="image/Avatar 3.png" onclick="selectAvatar(this)">
+    </div>
+    <button type="submit">Register</button>
+    <p><a href="Login.html">Back to Login</a></p>
+</form>
+
+</div>
+
+
+<script src="js/Register.js"></script>
+</body>
+</html>

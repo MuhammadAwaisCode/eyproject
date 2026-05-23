@@ -1,0 +1,347 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Queue Visualization - DSA Learning Center</title>
+
+<style>
+body{
+    font-family:'Segoe UI',sans-serif;
+    margin:0;
+    background:#f4f6f9;
+}
+
+/* HEADER */
+header{
+    background:#1E3A8A;
+    color:#fff;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* MAIN */
+main{
+    max-width:1200px;
+    margin:auto;
+    padding:30px;
+}
+
+section{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:25px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+h2{ color:#1E3A8A; }
+
+/* CONTROLS */
+.controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.controls input, .controls button{
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+.controls button{
+    background:#1E3A8A;
+    color:#fff;
+    cursor:pointer;
+    border:none;
+}
+
+.controls button:hover{ background:#3b5edd; }
+
+/* VISUAL AREA */
+.visual-area{
+    display:grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap:20px;
+}
+
+/* QUEUE */
+#queueContainer{
+    border:2px solid #1E3A8A;
+    border-radius:8px;
+    min-height:100px;
+    display:flex;
+    align-items:center;
+    padding:10px;
+    overflow-x:auto;
+}
+
+.node{
+    min-width:50px;
+    padding:10px;
+    margin:0 8px;
+    border-radius:6px;
+    background:linear-gradient(45deg,#1E3A8A,#3b5edd);
+    color:#fff;
+    font-weight:600;
+    text-align:center;
+    position:relative;
+    transition:.4s;
+}
+
+.node::after{
+    content:"→";
+    position:absolute;
+    right:-20px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#1E3A8A;
+    font-weight:700;
+}
+
+.node:last-child::after{
+    content:"";
+}
+
+/* HIGHLIGHTS */
+.highlight-enqueue{ background:#facc15 !important; color:#000; }
+.highlight-dequeue{ background:#ef4444 !important; }
+.highlight-peek{ background:#22c55e !important; }
+
+/* ALGORITHM */
+.codeBox{
+    background:#f1f1f1;
+    padding:15px;
+    border-radius:8px;
+    font-family:monospace;
+    min-height:200px;
+}
+
+.codeLine{ padding:6px; }
+.active{ background:#fde047; }
+
+/* STATUS */
+#statusBox{
+    background:#eef2ff;
+    border-left:6px solid #1E3A8A;
+    padding:15px;
+    font-weight:600;
+}
+
+/* FOOTER */
+footer{
+    background:#1E3A8A;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>DSA Learning Center - Queue</h1>
+<nav><a href="Dashboard.html" style="color:#fff;">Dashboard</a></nav>
+</header>
+
+<main>
+
+<!-- CONTROLS -->
+<section>
+<h2>Controls</h2>
+<div class="controls">
+<input type="number" id="valueInput" placeholder="Enter value">
+<button onclick="selectOperation('enqueue', this)">Enqueue</button>
+<button onclick="selectOperation('dequeue', this)">Dequeue</button>
+<button onclick="selectOperation('peek', this)">Peek</button>
+<button onclick="selectOperation('clear', this)">Clear Queue</button>
+<button onclick="selectOperation('random', this)">Generate Random Queue</button>
+<button onclick="start()">Start</button>
+<button onclick="stop()">Stop</button>
+</div>
+</section>
+
+<!-- VISUALIZATION -->
+<section>
+<h2>Queue Visualization</h2>
+
+<div class="visual-area">
+
+<div>
+<h3>Queue</h3>
+<div id="queueContainer"></div>
+</div>
+
+<div>
+<h3>Algorithm</h3>
+<div class="codeBox" id="algorithmBox"></div>
+</div>
+
+</div>
+</section>
+
+<!-- STATUS -->
+<section>
+<h2>Status</h2>
+<div id="statusBox">Waiting for operation...</div>
+</section>
+
+</main>
+
+<footer>&copy; 2026 DSA Learning Center</footer>
+
+<script>
+let queue = [];
+let operation = null;
+let stopFlag = false;
+let selectedButton = null;
+let lastOperation = null; // track last operation for node highlighting
+
+const queueContainer = document.getElementById("queueContainer");
+const algorithmBox = document.getElementById("algorithmBox");
+const statusBox = document.getElementById("statusBox");
+
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+function renderQueue(highlightIndex=null,type=null){
+    queueContainer.innerHTML="";
+    queue.forEach((v,i)=>{
+        const node=document.createElement("div");
+        node.className="node";
+        node.textContent=v;
+
+        // persistent highlighting
+        if(lastOperation){
+            if(lastOperation.type === "enqueue" && i === lastOperation.index) node.classList.add("highlight-enqueue");
+            if(lastOperation.type === "dequeue" && i === lastOperation.index) node.classList.add("highlight-dequeue");
+            if(lastOperation.type === "peek" && i === lastOperation.index) node.classList.add("highlight-peek");
+        }
+
+        // highlight current operation
+        if(i===highlightIndex){
+            if(type==="enqueue") node.classList.add("highlight-enqueue");
+            if(type==="dequeue") node.classList.add("highlight-dequeue");
+            if(type==="peek") node.classList.add("highlight-peek");
+        }
+
+        queueContainer.appendChild(node);
+    });
+}
+
+function selectOperation(op, btnElement){
+    operation = op;
+    statusBox.textContent=`Selected operation: ${op}`;
+
+    // Button highlight
+    if(selectedButton) selectedButton.style.backgroundColor = "#1E3A8A";
+    btnElement.style.backgroundColor = "#fde047";
+    selectedButton = btnElement;
+}
+
+async function showAlgorithm(lines){
+    algorithmBox.innerHTML="";
+    lines.forEach(line=>{
+        const l=document.createElement("div");
+        l.className = "codeLine";
+        l.textContent = line;
+        algorithmBox.appendChild(l);
+    });
+    for(let i=0;i<lines.length;i++){
+        if(stopFlag) return;
+        algorithmBox.children[i].classList.add("active");
+        await sleep(500);
+        algorithmBox.children[i].classList.remove("active");
+    }
+}
+
+async function start(){
+    stopFlag=false;
+    const val = Number(document.getElementById("valueInput").value);
+
+    switch(operation){
+        case "enqueue":
+            if(isNaN(val)) return alert("Enter value");
+            await showAlgorithm([
+                "function enqueue(x){",
+                "    rear = rear + 1",
+                "    queue[rear] = x",
+                "}"
+            ]);
+            queue.push(val);
+            lastOperation = {type:"enqueue", index:queue.length-1};
+            renderQueue(queue.length-1,"enqueue");
+            statusBox.textContent=`Enqueued ${val}`;
+            break;
+
+        case "dequeue":
+            if(queue.length===0) return alert("Queue is empty");
+            await showAlgorithm([
+                "function dequeue(){",
+                "    if(queue is empty) return",
+                "    x = queue[front]",
+                "    front = front + 1",
+                "}"
+            ]);
+            lastOperation = {type:"dequeue", index:0};
+            renderQueue(0,"dequeue");
+            await sleep(500);
+            queue.shift();
+            renderQueue();
+            statusBox.textContent="Dequeued front element";
+            break;
+
+        case "peek":
+            if(queue.length===0) return alert("Queue is empty");
+            await showAlgorithm([
+                "function peek(){",
+                "    return queue[front]",
+                "}"
+            ]);
+            lastOperation = {type:"peek", index:0};
+            renderQueue(0,"peek");
+            statusBox.textContent=`Front element is ${queue[0]}`;
+            break;
+
+        case "clear":
+            await showAlgorithm([
+                "function clearQueue(){",
+                "    queue = []",
+                "}"
+            ]);
+            queue=[];
+            lastOperation=null;
+            renderQueue();
+            statusBox.textContent="Queue cleared";
+            break;
+
+        case "random":
+            generateRandomQueue();
+            break;
+    }
+}
+
+// Generate Random Queue
+function generateRandomQueue(){
+    const size=Math.floor(Math.random()*5)+4; // 4-8 elements
+    queue=[];
+    for(let i=0;i<size;i++){
+        queue.push(Math.floor(Math.random()*90)+10);
+    }
+    lastOperation = {type:"enqueue", index:queue.length-1};
+    renderQueue(queue.length-1,"enqueue");
+    statusBox.textContent=`🎲 Random queue generated: [ ${queue.join(", ")} ]`;
+}
+
+function stop(){
+    stopFlag=true;
+    statusBox.textContent="⛔ Operation stopped.";
+    selectOperation("stop", document.querySelector("button[onclick*='stop()']"));
+}
+
+renderQueue();
+</script>
+
+</body>
+</html>

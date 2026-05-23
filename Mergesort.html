@@ -1,0 +1,230 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Merge Sort - DSA Learning Center</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    color: #333;
+}
+
+header {
+    background: #1E3A8A;
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 900px;
+    margin: auto;
+    padding: 40px;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+h2 {
+    color: #1E3A8A;
+}
+
+pre {
+    background: #eaeaea;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table, th, td {
+    border: 1px solid #ccc;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+}
+
+button {
+    background: #1E3A8A;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3b5edd;
+}
+
+footer {
+    background: #1E3A8A;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>DSA Learning Center</h1>
+    <nav>
+        <a href="Dashboard.html">Dashboard</a>
+        <a href="Mergesort.html">Merge Sort</a>
+    </nav>
+</header>
+
+<main>
+
+<section>
+    <h2>Definition</h2>
+    <p>
+        Merge Sort is a <strong>divide and conquer</strong> algorithm that divides the array into smaller subarrays,
+        sorts them, and then merges them back together in sorted order.
+    </p>
+</section>
+
+<section>
+    <h2>Working Mechanism</h2>
+    <ol>
+        <li>Divide the array into two halves</li>
+        <li>Recursively sort each half</li>
+        <li>Merge the sorted halves into one sorted array</li>
+    </ol>
+</section>
+
+<section>
+    <h2>Algorithm (Pseudo Code)</h2>
+<pre>
+MERGE-SORT(arr, left, right)
+    if left < right
+        mid = (left + right) / 2
+        MERGE-SORT(arr, left, mid)
+        MERGE-SORT(arr, mid+1, right)
+        MERGE(arr, left, mid, right)
+</pre>
+</section>
+
+<section>
+    <h2>Code Example (C++)</h2>
+<pre>
+// Merge Sort in C++
+void merge(int arr[], int l, int m, int r) {
+    int n1 = m - l + 1;
+    int n2 = r - m;
+
+    int L[n1], R[n2];
+
+    for(int i=0;i<n1;i++)
+        L[i] = arr[l+i];
+    for(int j=0;j<n2;j++)
+        R[j] = arr[m+1+j];
+
+    int i=0,j=0,k=l;
+    while(i<n1 && j<n2) {
+        if(L[i] <= R[j])
+            arr[k++] = L[i++];
+        else
+            arr[k++] = R[j++];
+    }
+
+    while(i<n1)
+        arr[k++] = L[i++];
+
+    while(j<n2)
+        arr[k++] = R[j++];
+}
+
+void mergeSort(int arr[], int l, int r) {
+    if(l < r) {
+        int m = (l + r) / 2;
+        mergeSort(arr, l, m);
+        mergeSort(arr, m+1, r);
+        merge(arr, l, m, r);
+    }
+}
+</pre>
+</section>
+
+<section>
+    <h2>Advantages</h2>
+    <ul>
+        <li>Guaranteed O(n log n) time complexity</li>
+        <li>Stable sorting algorithm</li>
+        <li>Efficient for large datasets</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Disadvantages</h2>
+    <ul>
+        <li>Requires extra memory</li>
+        <li>Slower for small arrays compared to simple sorts</li>
+    </ul>
+</section>
+
+<section>
+    <h2>Time Complexity</h2>
+    <table>
+        <tr>
+            <th>Case</th>
+            <th>Time Complexity</th>
+        </tr>
+        <tr>
+            <td>Best</td>
+            <td>O(n log n)</td>
+        </tr>
+        <tr>
+            <td>Average</td>
+            <td>O(n log n)</td>
+        </tr>
+        <tr>
+            <td>Worst</td>
+            <td>O(n log n)</td>
+        </tr>
+    </table>
+</section>
+
+<section style="text-align:center;">
+    <button onclick="window.location='MergesortingVisualization.html'">
+        Open Merge Sort Visualization
+    </button>
+</section>
+
+</main>
+
+<footer>
+    &copy; 2026 DSA Learning Center. All rights reserved.
+</footer>
+
+</body>
+</html>

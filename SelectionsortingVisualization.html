@@ -1,0 +1,276 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selection Sort Visualization - DSA Learning Center</title>
+
+<style>
+body { font-family:'Segoe UI',sans-serif; margin:0; background:#f4f6f9; color:#333; }
+
+header {
+    background:#1E3A8A;
+    color:#fff;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+header h1 { margin:0; font-size:24px; }
+nav a { color:#fff; margin-left:20px; text-decoration:none; font-weight:bold; }
+nav a:hover { text-decoration:underline; }
+
+main { max-width:1000px; margin:auto; padding:40px; }
+h2 { color:#1E3A8A; }
+
+#arrayContainer{
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    height:300px;
+    margin-top:30px;
+    perspective:800px;
+}
+
+.bar{
+    margin:0 5px;
+    width:30px;
+    background:linear-gradient(45deg,#1E3A8A,#3b5edd);
+    color:white;
+    border-radius:8px;
+    transition:all 0.4s ease;
+    position:relative;
+    box-shadow:0 4px 6px rgba(0,0,0,0.2);
+}
+.bar::after{
+    content:attr(data-value);
+    position:absolute;
+    top:-25px;
+    left:50%;
+    transform:translateX(-50%);
+    color:#1E3A8A;
+    font-weight:bold;
+}
+
+.controls{
+    margin-top:20px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+.controls input, .controls button{
+    padding:10px;
+    border-radius:6px;
+    border:none;
+}
+.controls input{ border:1px solid #ccc; width:200px; }
+.controls button{
+    background:#1E3A8A;
+    color:white;
+    cursor:pointer;
+}
+.controls button:hover{ background:#3b5edd; }
+
+#infoBox{
+    margin-top:20px;
+    padding:15px;
+    background:#fff;
+    border-radius:8px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    display:flex;
+    gap:20px;
+    font-weight:bold;
+    color:#1E3A8A;
+}
+
+.codeContainer{
+    background:#eaeaea;
+    padding:20px;
+    border-radius:8px;
+    margin-top:30px;
+    font-family:monospace;
+}
+.codeLine{ padding:2px 5px; }
+.codeLine.active{ background:#ffeb3b; }
+
+#sortedArrayDisplay{
+    margin-top:20px;
+    font-weight:bold;
+    color:#045319;
+}
+
+footer{
+    background:#1E3A8A;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>DSA Learning Center - Selection Sort Visualization</h1>
+<nav><a href="Dashboard.html">Dashboard</a></nav>
+</header>
+
+<main>
+
+<h2>Selection Sort Visualization</h2>
+<p>Enter your array or generate a random one:</p>
+
+<div class="controls">
+    <input type="text" id="userArrayInput" placeholder="e.g., 64,25,12,22,11">
+    <button onclick="generateArray()">Generate Random Array</button>
+    <button onclick="loadUserArray()">Use This Array</button>
+    <button onclick="startVisualization()">Start Visualization</button>
+    <button onclick="stopVisualization()">Stop Visualization</button>
+</div>
+
+<div id="arrayContainer"></div>
+
+<div id="infoBox">
+    <div>Comparisons: <span id="comparisons">0</span></div>
+    <div>Swaps: <span id="swaps">0</span></div>
+</div>
+
+<h2>Algorithm Code</h2>
+<div class="codeContainer">
+    <div class="codeLine">for i = 0 to n-1</div>
+    <div class="codeLine"> minIndex = i</div>
+    <div class="codeLine"> for j = i+1 to n</div>
+    <div class="codeLine">  if arr[j] &lt; arr[minIndex]</div>
+    <div class="codeLine">   minIndex = j</div>
+    <div class="codeLine"> swap arr[i] and arr[minIndex]</div>
+</div>
+
+<div id="sortedArrayDisplay"></div>
+
+</main>
+
+<footer>&copy; 2026 DSA Learning Center. All rights reserved.</footer>
+
+<script>
+let array=[];
+let stopFlag=false;
+let comparisons=0;
+let swaps=0;
+
+const arrayContainer=document.getElementById('arrayContainer');
+const comparisonsSpan=document.getElementById('comparisons');
+const swapsSpan=document.getElementById('swaps');
+const sortedDisplay=document.getElementById('sortedArrayDisplay');
+const codeLines=document.querySelectorAll('.codeLine');
+
+function generateArray(){
+    reset();
+    for(let i=0;i<10;i++){
+        let val=Math.floor(Math.random()*100)+10;
+        array.push(val);
+        createBar(val);
+    }
+}
+
+function loadUserArray(){
+    reset();
+    let input=document.getElementById('userArrayInput').value.trim();
+    if(input===''){ alert('Enter valid array'); return; }
+    array=input.split(',').map(x=>parseInt(x.trim())).filter(x=>!isNaN(x));
+    array.forEach(createBar);
+}
+
+function createBar(value){
+    let bar=document.createElement('div');
+    bar.className='bar';
+    bar.style.height=value*2+'px';
+    bar.setAttribute('data-value',value);
+    arrayContainer.appendChild(bar);
+}
+
+function highlightLine(i){
+    codeLines.forEach(l=>l.classList.remove('active'));
+    if(i!==null) codeLines[i].classList.add('active');
+}
+
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+function stopVisualization(){ stopFlag=true; }
+
+function reset(){
+    stopFlag=true;
+    array=[];
+    arrayContainer.innerHTML='';
+    sortedDisplay.innerHTML='';
+    comparisons=0;
+    swaps=0;
+    updateInfo();
+}
+
+function updateInfo(){
+    comparisonsSpan.textContent=comparisons;
+    swapsSpan.textContent=swaps;
+}
+
+async function startVisualization(){
+    if(array.length===0){ alert('Array empty'); return; }
+    stopFlag=false;
+    const bars=document.querySelectorAll('.bar');
+    const n=array.length;
+
+    for(let i=0;i<n-1;i++){
+        if(stopFlag) break;
+
+        highlightLine(0);
+        let minIndex=i;
+        bars[i].style.background='orange';
+        await sleep(500);
+
+        highlightLine(1);
+        for(let j=i+1;j<n;j++){
+            if(stopFlag) break;
+
+            highlightLine(2);
+            bars[j].style.background='purple';
+            comparisons++;
+            updateInfo();
+            await sleep(500);
+
+            highlightLine(3);
+            if(array[j]<array[minIndex]){
+                bars[minIndex].style.background='linear-gradient(45deg,#1E3A8A,#3b5edd)';
+                minIndex=j;
+                highlightLine(4);
+            } else {
+                bars[j].style.background='linear-gradient(45deg,#1E3A8A,#3b5edd)';
+            }
+        }
+
+        highlightLine(5);
+        if(minIndex!==i){
+            swaps++;
+            [array[i],array[minIndex]]=[array[minIndex],array[i]];
+
+            bars[i].style.height=array[i]*2+'px';
+            bars[i].setAttribute('data-value',array[i]);
+
+            bars[minIndex].style.height=array[minIndex]*2+'px';
+            bars[minIndex].setAttribute('data-value',array[minIndex]);
+            updateInfo();
+        }
+
+        bars[i].style.background='green';
+        await sleep(500);
+    }
+
+    highlightLine(null);
+    if(!stopFlag){
+        sortedDisplay.innerHTML=`✅ Array Sorted: [ ${array.join(', ')} ]`;
+        alert('Selection Sort Completed!');
+    }
+}
+</script>
+
+</body>
+</html>
+

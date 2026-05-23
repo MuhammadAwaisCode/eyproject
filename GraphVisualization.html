@@ -1,0 +1,292 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graph BFS & DFS Visualization - DSA Learning Center</title>
+
+<style>
+body{
+    font-family:'Segoe UI',sans-serif;
+    margin:0;
+    background:#f4f6f9;
+    color:#333;
+}
+header{
+    background:#1E3A8A;
+    color:#fff;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+nav a{
+    color:#fff;
+    margin-left:20px;
+    text-decoration:none;
+    font-weight:bold;
+}
+main{
+    max-width:1100px;
+    margin:auto;
+    padding:40px;
+}
+h2{ color:#1E3A8A; }
+
+/* CONTROLS */
+.controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:20px;
+}
+.controls input, .controls button{
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+.controls button{
+    background:#1E3A8A;
+    color:#fff;
+    cursor:pointer;
+    border:none;
+}
+.controls button:hover{ background:#3b5edd; }
+
+/* GRAPH AREA */
+#graphArea{
+    position:relative;
+    height:350px;
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    margin-bottom:20px;
+    overflow:hidden;
+}
+.node{
+    position:absolute;
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:linear-gradient(45deg,#1E3A8A,#3b5edd);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    transition:.4s;
+}
+.node.visited{ background:#22c55e; }
+.node.active{ background:#facc15; color:#000; }
+
+svg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+/* PROCESS BOX */
+.processBox{
+    background:#fff;
+    padding:15px;
+    border-radius:8px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    margin-top:15px;
+}
+.processBox span{
+    font-weight:bold;
+    color:#1E3A8A;
+}
+
+/* OUTPUT */
+#output{
+    margin-top:20px;
+    padding:15px;
+    background:#eaeaea;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+footer{
+    background:#1E3A8A;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>DSA Learning Center - Graph Visualization</h1>
+<nav><a href="Dashboard.html">Dashboard</a></nav>
+</header>
+
+<main>
+
+<h2>Graph BFS & DFS Visualization</h2>
+
+<div class="controls">
+<input type="text" id="edgeInput" placeholder="Edges: A-B,B-C,C-D">
+<button onclick="buildGraph()">Build Graph</button>
+<button onclick="generateRandomGraph()">Generate Random Graph</button>
+<button onclick="startBFS()">Start BFS</button>
+<button onclick="startDFS()">Start DFS</button>
+<button onclick="resetGraph()">Reset</button>
+</div>
+
+<div id="graphArea">
+<svg id="edgesSvg"></svg>
+</div>
+
+<div class="processBox">
+<div>Queue (BFS): <span id="queueBox">[]</span></div>
+<div>Stack (DFS): <span id="stackBox">[]</span></div>
+</div>
+
+<div id="output">Waiting for operation...</div>
+
+</main>
+
+<footer>&copy; 2026 DSA Learning Center. All rights reserved.</footer>
+
+<script>
+let graph={}, nodesPos={}, stopFlag=false;
+const graphArea=document.getElementById("graphArea");
+const svg=document.getElementById("edgesSvg");
+const queueBox=document.getElementById("queueBox");
+const stackBox=document.getElementById("stackBox");
+const output=document.getElementById("output");
+
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+function resetGraph(){
+    graph={};
+    nodesPos={};
+    graphArea.querySelectorAll(".node").forEach(n=>n.remove());
+    svg.innerHTML="";
+    queueBox.textContent="[]";
+    stackBox.textContent="[]";
+    output.textContent="Graph reset.";
+}
+
+function drawNode(name){
+    const div=document.createElement("div");
+    div.className="node";
+    div.textContent=name;
+    const x=Math.random()*900+30;
+    const y=Math.random()*250+30;
+    div.style.left=x+"px";
+    div.style.top=y+"px";
+    graphArea.appendChild(div);
+    nodesPos[name]={x:x+22,y:y+22,el:div};
+}
+
+function drawEdge(a,b){
+    const line=document.createElementNS("http://www.w3.org/2000/svg","line");
+    line.setAttribute("x1",nodesPos[a].x);
+    line.setAttribute("y1",nodesPos[a].y);
+    line.setAttribute("x2",nodesPos[b].x);
+    line.setAttribute("y2",nodesPos[b].y);
+    line.setAttribute("stroke","#1E3A8A");
+    line.setAttribute("marker-end","url(#arrow)");
+    svg.appendChild(line);
+}
+
+svg.innerHTML=`
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+<path d="M0,0 L0,6 L9,3 z" fill="#1E3A8A"/>
+</marker>
+</defs>
+`;
+
+function buildGraph(){
+    resetGraph();
+    const edges=document.getElementById("edgeInput").value.split(",");
+    edges.forEach(e=>{
+        const [a,b]=e.split("-");
+        if(!graph[a]) graph[a]=[];
+        if(!graph[b]) graph[b]=[];
+        graph[a].push(b);
+        if(!nodesPos[a]) drawNode(a);
+        if(!nodesPos[b]) drawNode(b);
+    });
+    edges.forEach(e=>{
+        const [a,b]=e.split("-");
+        drawEdge(a,b);
+    });
+    output.textContent="Graph built successfully.";
+}
+
+function generateRandomGraph(){
+    resetGraph();
+    const nodes=["A","B","C","D","E"];
+    nodes.forEach(n=>{ graph[n]=[]; drawNode(n); });
+    nodes.forEach(n=>{
+        const target=nodes[Math.floor(Math.random()*nodes.length)];
+        if(n!==target){
+            graph[n].push(target);
+            drawEdge(n,target);
+        }
+    });
+    output.textContent="Random graph generated.";
+}
+
+async function startBFS(){
+    stopFlag=false;
+    let visited={}, queue=[], order=[];
+    const start=Object.keys(graph)[0];
+    queue.push(start);
+    queueBox.textContent=JSON.stringify(queue);
+
+    while(queue.length){
+        const v=queue.shift();
+        if(visited[v]) continue;
+        visited[v]=true;
+        order.push(v);
+        nodesPos[v].el.classList.add("active");
+        queueBox.textContent=JSON.stringify(queue);
+        await sleep(700);
+        nodesPos[v].el.classList.remove("active");
+        nodesPos[v].el.classList.add("visited");
+
+        graph[v].forEach(n=>{
+            if(!visited[n]) queue.push(n);
+        });
+        queueBox.textContent=JSON.stringify(queue);
+    }
+    output.textContent=`BFS Completed | Order: ${order.join(" → ")}`;
+}
+
+async function startDFS(){
+    stopFlag=false;
+    let visited={}, stack=[], order=[];
+    const start=Object.keys(graph)[0];
+    stack.push(start);
+    stackBox.textContent=JSON.stringify(stack);
+
+    while(stack.length){
+        const v=stack.pop();
+        if(visited[v]) continue;
+        visited[v]=true;
+        order.push(v);
+        nodesPos[v].el.classList.add("active");
+        stackBox.textContent=JSON.stringify(stack);
+        await sleep(700);
+        nodesPos[v].el.classList.remove("active");
+        nodesPos[v].el.classList.add("visited");
+
+        graph[v].slice().reverse().forEach(n=>{
+            if(!visited[n]) stack.push(n);
+        });
+        stackBox.textContent=JSON.stringify(stack);
+    }
+    output.textContent=`DFS Completed | Order: ${order.join(" → ")}`;
+}
+</script>
+
+</body>
+</html>

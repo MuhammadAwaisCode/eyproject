@@ -1,0 +1,330 @@
+<html >
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tree Visualization - DSA Learning Center</title>
+
+<style>
+body{
+    font-family:'Segoe UI',sans-serif;
+    margin:0;
+    background:#f4f6f9;
+    color:#333;
+}
+header{
+    background:#1E3A8A;
+    color:#fff;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+nav a{
+    color:#fff;
+    margin-left:20px;
+    text-decoration:none;
+    font-weight:bold;
+}
+main{
+    max-width:1200px;
+    margin:auto;
+    padding:40px;
+}
+h2{ color:#1E3A8A; }
+
+/* CONTROLS */
+.controls{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:20px;
+}
+.controls input, .controls button{
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+.controls button{
+    background:#1E3A8A;
+    color:#fff;
+    cursor:pointer;
+    border:none;
+}
+.controls button.activeBtn{
+    background:#22c55e;
+}
+.controls button:hover{ background:#3b5edd; }
+
+/* LAYOUT */
+.layout{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+}
+
+/* TREE AREA */
+#treeArea{
+    position:relative;
+    height:420px;
+    background:#fff;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    overflow:hidden;
+}
+
+.node{
+    position:absolute;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:linear-gradient(45deg,#1E3A8A,#3b5edd);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    transition:.4s;
+}
+.node.active{ background:#facc15; color:#000; }
+.node.done{ background:#22c55e; }
+
+svg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+/* CODE BOX */
+.codeBox{
+    background:#0f172a;
+    color:#e5e7eb;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+    font-family:monospace;
+    font-size:14px;
+    white-space:pre;
+    height:420px;
+    overflow:auto;
+}
+.codeBox span{ color:#22c55e; }
+
+/* OUTPUT */
+#output{
+    margin-top:20px;
+    padding:15px;
+    background:#eaeaea;
+    border-radius:8px;
+    font-weight:bold;
+}
+
+footer{
+    background:#1E3A8A;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>DSA Learning Center - Tree Visualization</h1>
+<nav><a href="Dashboard.html">Dashboard</a></nav>
+</header>
+
+<main>
+
+<h2>Binary Search Tree (BST) Visualization</h2>
+
+<div class="controls">
+<input type="number" id="valueInput" placeholder="Enter value">
+<button onclick="insertValue(this)">Insert</button>
+<button onclick="deleteValue(this)">Delete</button>
+<button onclick="generateRandomTree(this)">Generate Random Tree</button>
+<button onclick="clearTree(this)">Clear Tree</button>
+</div>
+
+<div class="layout">
+<div id="treeArea">
+<svg id="lines"></svg>
+</div>
+
+<div class="codeBox" id="codeBox">
+<span>// Operation code will appear here</span>
+</div>
+</div>
+
+<div id="output">Waiting for operation...</div>
+
+</main>
+
+<footer>&copy; 2026 DSA Learning Center. All rights reserved.</footer>
+
+<script>
+let root=null;
+const treeArea=document.getElementById("treeArea");
+const svg=document.getElementById("lines");
+const output=document.getElementById("output");
+const codeBox=document.getElementById("codeBox");
+
+/* NODE STRUCTURE */
+class Node{
+    constructor(value){
+        this.value=value;
+        this.left=null;
+        this.right=null;
+    }
+}
+
+/* HELPERS */
+function setActive(btn){
+    document.querySelectorAll(".controls button").forEach(b=>b.classList.remove("activeBtn"));
+    btn.classList.add("activeBtn");
+}
+function delay(ms){ return new Promise(resolve => setTimeout(resolve, ms)); }
+
+/* DRAW TREE */
+function redrawTree(){
+    treeArea.querySelectorAll(".node").forEach(n=>n.remove());
+    svg.innerHTML="";
+    drawNode(root,treeArea.clientWidth/2,30,100);
+}
+
+function drawNode(node,x,y,gap){
+    if(!node) return;
+    const div=document.createElement("div");
+    div.className="node done";
+    div.textContent=node.value;
+    div.style.left=x+"px";
+    div.style.top=y+"px";
+    treeArea.appendChild(div);
+
+    const verticalGap=70;
+    if(node.left){
+        drawLine(x,y+20,x-gap,y+verticalGap);
+        drawNode(node.left,x-gap,y+verticalGap,gap/1.8);
+    }
+    if(node.right){
+        drawLine(x,y+20,x+gap,y+verticalGap);
+        drawNode(node.right,x+gap,y+verticalGap,gap/1.8);
+    }
+}
+
+function drawLine(x1,y1,x2,y2){
+    const line=document.createElementNS("http://www.w3.org/2000/svg","line");
+    line.setAttribute("x1",x1);
+    line.setAttribute("y1",y1);
+    line.setAttribute("x2",x2);
+    line.setAttribute("y2",y2);
+    line.setAttribute("stroke","#1E3A8A");
+    line.setAttribute("stroke-width","2");
+    svg.appendChild(line);
+}
+
+/* INSERT WITH CODE DISPLAY */
+async function insertValue(btn){
+    setActive(btn);
+    const val=parseInt(valueInput.value);
+    if(isNaN(val)) return;
+    output.textContent=" Insert started for value: "+val;
+    codeBox.textContent="// Insert function called for value: "+val+"\n";
+    root = await insertBSTStep(root,val);
+    redrawTree();
+    output.textContent=" Node inserted: "+val;
+}
+
+async function insertBSTStep(node,val,path=[]){
+    if(!node){
+        codeBox.textContent+=`Node is null, inserting value ${val}\n`;
+        await delay(500);
+        return new Node(val);
+    }
+    codeBox.textContent+=`Checking node ${node.value}...\n`;
+    await delay(500);
+    if(val < node.value){
+        codeBox.textContent+=`${val} < ${node.value}, going left\n`;
+        node.left = await insertBSTStep(node.left,val);
+    } else{
+        codeBox.textContent+=`${val} >= ${node.value}, going right\n`;
+        node.right = await insertBSTStep(node.right,val);
+    }
+    return node;
+}
+
+/* DELETE WITH CODE DISPLAY */
+async function deleteValue(btn){
+    setActive(btn);
+    const val=parseInt(valueInput.value);
+    if(isNaN(val)) return;
+    output.textContent="Delete started for value: "+val;
+    codeBox.textContent="// Delete function called for value: "+val+"\n";
+    root = await deleteBSTStep(root,val);
+    redrawTree();
+    output.textContent=" Node deleted (if existed): "+val;
+}
+
+async function deleteBSTStep(node,val){
+    if(!node){
+        codeBox.textContent+=`Node is null, nothing to delete\n`;
+        await delay(500);
+        return null;
+    }
+    codeBox.textContent+=`Checking node ${node.value}...\n`;
+    await delay(500);
+    if(val < node.value){
+        codeBox.textContent+=`${val} < ${node.value}, going left\n`;
+        node.left = await deleteBSTStep(node.left,val);
+    } else if(val > node.value){
+        codeBox.textContent+=`${val} > ${node.value}, going right\n`;
+        node.right = await deleteBSTStep(node.right,val);
+    } else{
+        codeBox.textContent+=`Found node ${node.value}, deleting...\n`;
+        await delay(500);
+        if(!node.left) return node.right;
+        if(!node.right) return node.left;
+        let min=node.right;
+        while(min.left) min=min.left;
+        codeBox.textContent+=`Replacing with inorder successor ${min.value}\n`;
+        await delay(500);
+        node.value=min.value;
+        node.right = await deleteBSTStep(node.right,min.value);
+    }
+    return node;
+}
+
+/* RANDOM TREE GENERATION WITH CODE DISPLAY */
+async function generateRandomTree(btn){
+    setActive(btn);
+    clearTree();
+    const numbers=[];
+    codeBox.textContent="// Generating random tree...\n";
+    for(let i=0;i<6;i++){
+        const val=Math.floor(Math.random()*100);
+        numbers.push(val);
+        codeBox.textContent+=`Inserting value: ${val}\n`;
+        await delay(500);
+        root = await insertBSTStep(root,val);
+        redrawTree();
+    }
+    codeBox.textContent+="\n// Random tree completed\n";
+    output.textContent=" Random tree generated: ["+numbers.join(", ")+"]";
+}
+
+/* CLEAR TREE */
+function clearTree(btn){
+    if(btn) setActive(btn);
+    root=null;
+    treeArea.querySelectorAll(".node").forEach(n=>n.remove());
+    svg.innerHTML="";
+    output.textContent="🗑 Tree cleared successfully";
+    codeBox.textContent="// Tree cleared";
+}
+
+</script>
+
+</body>
+</html>

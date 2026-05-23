@@ -1,0 +1,304 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Stack Visualization - DSA Learning Center</title>
+
+<style>
+body{
+    font-family:'Segoe UI',sans-serif;
+    margin:0;
+    background:#f4f6f9;
+}
+
+/* HEADER */
+header{
+    background:#1E3A8A;
+    color:#fff;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* MAIN */
+main{
+    max-width:1100px;
+    margin:auto;
+    padding:30px;
+}
+
+section{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:25px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+h2{ color:#1E3A8A; }
+
+/* CONTROLS */
+.controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.controls input, .controls button{
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+.controls button{
+    background:#1E3A8A;
+    color:#fff;
+    cursor:pointer;
+    border:none;
+}
+
+.controls button:hover{ background:#3b5edd; }
+
+/* VISUAL AREA */
+.visual-area{
+    display:grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap:20px;
+}
+
+/* STACK */
+#stackContainer{
+    border:2px solid #1E3A8A;
+    border-radius:8px;
+    min-height:260px;
+    display:flex;
+    flex-direction:column-reverse;
+    align-items:center;
+    padding:10px;
+}
+
+.stack-item{
+    width:120px;
+    padding:10px;
+    margin:6px 0;
+    text-align:center;
+    border-radius:6px;
+    font-weight:600;
+    background:linear-gradient(45deg,#1E3A8A,#3b5edd);
+    color:#fff;
+    transition:.4s;
+}
+
+/* HIGHLIGHTS */
+.highlight-push{ background:#facc15 !important; color:#000; }
+.highlight-pop{ background:#ef4444 !important; }
+
+/* ALGORITHM */
+.codeBox{
+    background:#f1f1f1;
+    padding:15px;
+    border-radius:8px;
+    font-family:monospace;
+    min-height:200px; /* to show full algorithm */
+}
+
+.codeLine{ padding:6px; }
+.active{ background:#fde047; }
+
+/* STATUS */
+#statusBox{
+    background:#eef2ff;
+    border-left:6px solid #1E3A8A;
+    padding:15px;
+    font-weight:600;
+}
+
+/* FOOTER */
+footer{
+    background:#1E3A8A;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>DSA Learning Center</h1>
+<nav><a href="Dashboard.html" style="color:#fff;">Dashboard</a></nav>
+</header>
+
+<main>
+
+<!-- CONTROLS -->
+<section>
+<h2>Controls</h2>
+<div class="controls">
+<input type="number" id="valueInput" placeholder="Enter value">
+<button id="pushBtn" onclick="selectOperation('push', this)">Push</button>
+<button id="popBtn" onclick="selectOperation('pop', this)">Pop</button>
+<button id="randomBtn" onclick="selectOperation('random', this)">Generate Random</button>
+<button id="startBtn" onclick="start()">Start</button>
+<button id="stopBtn" onclick="stop()">Stop</button>
+</div>
+</section>
+
+<!-- VISUALIZATION -->
+<section>
+<h2>Stack Visualization</h2>
+
+<div class="visual-area">
+
+<div>
+<h3>Stack</h3>
+<div id="stackContainer"></div>
+</div>
+
+<div>
+<h3>Algorithm</h3>
+<div class="codeBox" id="algorithmBox"></div>
+</div>
+
+</div>
+</section>
+
+<!-- STATUS -->
+<section>
+<h2>Status</h2>
+<div id="statusBox">Waiting for operation...</div>
+</section>
+
+</main>
+
+<footer>
+&copy; 2026 DSA Learning Center. All rights reserved.
+</footer>
+
+<script>
+let stack = [];
+let operation = null;
+let stopFlag = false;
+let selectedButton = null;
+let lastOperationType = null; // track last stack operation
+
+const stackContainer = document.getElementById("stackContainer");
+const algorithmBox = document.getElementById("algorithmBox");
+const statusBox = document.getElementById("statusBox");
+
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+function render(highlightIndex=null, type=null){
+    stackContainer.innerHTML="";
+    stack.forEach((v,i)=>{
+        const d = document.createElement("div");
+        d.className = "stack-item";
+        d.textContent = v;
+
+        // Keep last operation highlight persistent
+        if(lastOperationType === "push" && i === stack.length - 1) d.classList.add("highlight-push");
+        if(lastOperationType === "pop" && i === highlightIndex) d.classList.add("highlight-pop");
+
+        // Highlight currently performing operation
+        if(i===highlightIndex){
+            if(type==="push") d.classList.add("highlight-push");
+            if(type==="pop") d.classList.add("highlight-pop");
+        }
+        stackContainer.appendChild(d);
+    });
+}
+
+function selectOperation(op, btnElement){
+    operation = op;
+    statusBox.textContent = `Selected operation: ${op.toUpperCase()}`;
+
+    // Remove highlight from previous button
+    if(selectedButton) selectedButton.style.backgroundColor = "#1E3A8A";
+
+    // Highlight selected button
+    btnElement.style.backgroundColor = "#fde047";
+    selectedButton = btnElement;
+}
+
+async function showAlgorithm(lines){
+    algorithmBox.innerHTML="";
+    lines.forEach(line => {
+        const l = document.createElement("div");
+        l.className = "codeLine";
+        l.textContent = line;
+        algorithmBox.appendChild(l);
+    });
+
+    for(let i=0; i<lines.length; i++){
+        if(stopFlag) return;
+        algorithmBox.children[i].classList.add("active");
+        await sleep(600);
+        algorithmBox.children[i].classList.remove("active");
+    }
+}
+
+async function start(){
+    stopFlag=false;
+
+    switch(operation){
+        case "push":
+            const val = valueInput.value;
+            if(val==="") return alert("Enter value");
+            await showAlgorithm([
+                "function PUSH(x) {",
+                "    top = top + 1;",
+                "    stack[top] = x;",
+                "}"
+            ]);
+            stack.push(val);
+            lastOperationType = "push";
+            render(stack.length-1,"push");
+            statusBox.textContent=`✔ Push completed. Stack: [ ${stack.join(", ")} ]`;
+            break;
+
+        case "pop":
+            if(stack.length===0) return alert("Stack is empty");
+            await showAlgorithm([
+                "function POP() {",
+                "    x = stack[top];",
+                "    top = top - 1;",
+                "    return x;",
+                "}"
+            ]);
+            lastOperationType = "pop";
+            render(stack.length-1,"pop");
+            await sleep(700);
+            stack.pop();
+            render();
+            statusBox.textContent=`✔ Pop completed. Stack: [ ${stack.join(", ")} ]`;
+            break;
+
+        case "random":
+            generateRandom();
+            break;
+    }
+}
+
+function generateRandom(){
+    stack = [];
+    const size = Math.floor(Math.random()*4)+4;
+    for(let i=0;i<size;i++){
+        stack.push(Math.floor(Math.random()*90)+10);
+    }
+    lastOperationType = "push"; // treat random as push for highlight
+    render(stack.length-1,"push");
+    statusBox.textContent=`Random stack generated: [ ${stack.join(", ")} ]`;
+}
+
+function stop(){
+    stopFlag=true;
+    statusBox.textContent="Operation stopped.";
+    selectOperation("stop", document.getElementById("stopBtn")); // highlight stop button
+}
+
+render();
+</script>
+
+</body>
+</html>

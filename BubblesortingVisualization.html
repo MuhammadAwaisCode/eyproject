@@ -1,0 +1,256 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bubble Sort Visualization - DSA Learning Center</title>
+<style>
+body { font-family:'Segoe UI',sans-serif; margin:0; background:#f4f6f9; color:#333; }
+header { background:#1E3A8A; color:#fff; padding:20px 40px; display:flex; justify-content:space-between; align-items:center; }
+header h1 { margin:0; font-size:24px; }
+nav a { color:#fff; margin-left:20px; text-decoration:none; font-weight:bold; }
+nav a:hover { text-decoration:underline; }
+
+main { max-width:1000px; margin:auto; padding:40px; }
+h2 { color:#1E3A8A; margin-bottom:10px; }
+
+#arrayContainer {
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    height:300px;
+    margin-top:30px;
+    perspective: 800px;
+}
+
+.bar {
+    margin:0 5px;
+    background: linear-gradient(45deg, #1E3A8A, #3b5edd);
+    width:30px;
+    text-align:center;
+    color:#fff;
+    border-radius:8px;
+    transition: all 0.4s ease;
+    transform-style: preserve-3d;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    position: relative;
+}
+.bar::after {
+    content: attr(data-value);
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: bold;
+    color:#1E3A8A;
+}
+
+.codeContainer { background:#eaeaea; padding:20px; border-radius:8px; margin-top:30px; font-family:monospace; max-height:300px; overflow-y:auto; }
+.codeLine { padding:2px 5px; }
+.codeLine.active { background:#ffeb3b; }
+
+.controls { margin-top:20px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.controls button, .controls input { padding:10px; border-radius:6px; border:none; font-size:14px; }
+.controls button { background:#1E3A8A; color:#fff; cursor:pointer; }
+.controls button:hover { background:#3b5edd; }
+.controls input { border:1px solid #ccc; width:200px; }
+
+#infoBox {
+    margin-top:20px;
+    padding:15px;
+    background:#fff;
+    border-radius:8px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    display:flex;
+    gap:20px;
+    font-weight:bold;
+    color:#1E3A8A;
+}
+
+#sortedArrayDisplay { margin-top:20px; font-weight:bold; color:#045319; }
+
+footer { background:#1E3A8A; color:#fff; text-align:center; padding:20px; margin-top:40px; }
+
+@media(max-width:600px){
+    #arrayContainer { height:200px; }
+    .bar { width:20px; margin:0 3px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>DSA Learning Center - Bubble Sort Visualization</h1>
+<nav><a href="Dashboard.html">Dashboard</a></nav>
+</header>
+
+<main>
+<h2>Bubble Sort Visualization</h2>
+
+<p>Enter your array (comma separated) or generate a random array:</p>
+
+<div class="controls">
+    <input type="text" id="userArrayInput" placeholder="e.g., 5,3,8,1,2">
+    <button onclick="generateArray()">Generate Random Array</button>
+    <button onclick="loadUserArray()">Use This Array</button>
+    <button id="startBtn" onclick="startVisualization()">Start Visualization</button>
+    <button id="stopBtn" onclick="stopVisualization()">Stop Visualization</button>
+</div>
+
+<!-- Array bars -->
+<div id="arrayContainer"></div>
+
+<!-- Info box for swaps and comparisons -->
+<div id="infoBox">
+    <div>Comparisons: <span id="comparisons">0</span></div>
+    <div>Swaps: <span id="swaps">0</span></div>
+</div>
+
+<!-- Code dry run -->
+<h2>Algorithm Code</h2>
+<div class="codeContainer" id="codeContainer">
+    <div class="codeLine">for i = 0 to n-1</div>
+    <div class="codeLine"> for j = 0 to n-i-1</div>
+    <div class="codeLine">  if arr[j] > arr[j+1]</div>
+    <div class="codeLine">   swap arr[j] and arr[j+1]</div>
+</div>
+
+<!-- Sorted Array -->
+<div id="sortedArrayDisplay"></div>
+
+</main>
+
+<footer>&copy; 2026 DSA Learning Center. All rights reserved.</footer>
+
+<script>
+let array = [];
+let stopFlag = false;
+let comparisons = 0;
+let swaps = 0;
+const arrayContainer = document.getElementById('arrayContainer');
+const codeLines = document.querySelectorAll('.codeLine');
+const sortedDisplay = document.getElementById('sortedArrayDisplay');
+const comparisonsSpan = document.getElementById('comparisons');
+const swapsSpan = document.getElementById('swaps');
+
+// Generate random array
+function generateArray() {
+    stopVisualization();
+    array = [];
+    arrayContainer.innerHTML = '';
+    sortedDisplay.innerHTML = '';
+    comparisons = 0;
+    swaps = 0;
+    updateInfo();
+    const size = 10;
+    for(let i=0;i<size;i++){
+        let value = Math.floor(Math.random()*100)+10;
+        array.push(value);
+        createBar(value);
+    }
+}
+
+// Load user array
+function loadUserArray(){
+    stopVisualization();
+    arrayContainer.innerHTML = '';
+    sortedDisplay.innerHTML = '';
+    comparisons = 0;
+    swaps = 0;
+    updateInfo();
+    let input = document.getElementById('userArrayInput').value.trim();
+    if(input===''){ alert('Enter a valid array!'); return; }
+    let userArray = input.split(',').map(x=>parseInt(x.trim())).filter(x=>!isNaN(x));
+    if(userArray.length===0){ alert('Enter a valid array!'); return; }
+    array = userArray;
+    array.forEach(value => createBar(value));
+}
+
+// Create a bar
+function createBar(value){
+    const bar = document.createElement('div');
+    bar.classList.add('bar');
+    bar.style.height = value*2 + 'px';
+    bar.setAttribute('data-value', value);
+    arrayContainer.appendChild(bar);
+}
+
+// Highlight code line
+function highlightLine(lineIndex){
+    codeLines.forEach(line => line.classList.remove('active'));
+    if(lineIndex!==null) codeLines[lineIndex].classList.add('active');
+}
+
+// Sleep
+function sleep(ms){ return new Promise(resolve=>setTimeout(resolve,ms)); }
+
+// Stop visualization
+function stopVisualization(){
+    stopFlag = true;
+}
+
+// Update swaps and comparisons display
+function updateInfo(){
+    comparisonsSpan.textContent = comparisons;
+    swapsSpan.textContent = swaps;
+}
+
+// Bubble Sort visualization
+async function startVisualization(){
+    if(array.length===0){ alert('Array is empty!'); return; }
+    stopFlag=false;
+    comparisons=0;
+    swaps=0;
+    updateInfo();
+    const bars = document.querySelectorAll('.bar');
+    const n = array.length;
+
+    for(let i=0;i<n-1;i++){
+        if(stopFlag) break;
+        highlightLine(0);
+        await sleep(500);
+
+        for(let j=0;j<n-i-1;j++){
+            if(stopFlag) break;
+            highlightLine(1);
+
+            bars[j].style.background='orange';
+            bars[j+1].style.background='orange';
+            comparisons++;
+            updateInfo();
+            await sleep(500);
+
+            highlightLine(2);
+            if(array[j] > array[j+1]){
+                highlightLine(3);
+                swaps++;
+                await sleep(500);
+
+                // Swap values
+                let temp = array[j];
+                array[j] = array[j+1];
+                array[j+1] = temp;
+
+                // Update bars
+                bars[j].style.height = array[j]*2 + 'px';
+                bars[j].setAttribute('data-value', array[j]);
+                bars[j+1].style.height = array[j+1]*2 + 'px';
+                bars[j+1].setAttribute('data-value', array[j+1]);
+                updateInfo();
+            }
+
+            bars[j].style.background='linear-gradient(45deg,#1E3A8A,#3b5edd)';
+            bars[j+1].style.background='linear-gradient(45deg,#1E3A8A,#3b5edd)';
+            await sleep(300);
+        }
+    }
+
+    highlightLine(null);
+    if(!stopFlag){
+        sortedDisplay.innerHTML=` Array Sorted: [ ${array.join(', ')} ]`;
+        alert('Bubble Sort Completed!');
+    }
+}
+</script>
+
+</body>
+</html>

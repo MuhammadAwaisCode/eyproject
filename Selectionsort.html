@@ -1,0 +1,242 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selection Sort - DSA Learning Center</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background:#f4f6f9;
+    color:#333;
+    margin:0;
+}
+
+header {
+    background:#1E3A8A;
+    color:#fff;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+nav a {
+    color:#fff;
+    margin-left:20px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+nav a:hover { text-decoration:underline; }
+
+main {
+    padding:40px;
+    max-width:900px;
+    margin:auto;
+}
+
+section { margin-bottom:40px; }
+
+h2 {
+    color:#1E3A8A;
+    margin-bottom:10px;
+}
+
+pre {
+    background:#eaeaea;
+    padding:15px;
+    border-radius:8px;
+    overflow-x:auto;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+table, th, td {
+    border:1px solid #ccc;
+}
+
+th, td {
+    padding:10px;
+    text-align:left;
+}
+
+button {
+    background:#1E3A8A;
+    color:#fff;
+    padding:12px 25px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+button:hover { background:#3b5edd; }
+
+footer {
+    background:#1E3A8A;
+    color:#fff;
+    text-align:center;
+    padding:20px;
+}
+
+.operation {
+    background:#fff;
+    border-radius:10px;
+    padding:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.operation h3 {
+    color:#3b5edd;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>DSA Learning Center</h1>
+    <nav>
+        <a href="Dashboard.html">Dashboard</a>
+    </nav>
+</header>
+
+<main>
+
+<!-- Definition -->
+<section>
+<h2>Definition</h2>
+<p>
+Selection Sort is a comparison-based sorting algorithm that repeatedly selects the smallest element
+from the unsorted part of the array and places it at the correct position in the sorted part.
+</p>
+</section>
+
+<!-- Code -->
+<section>
+<h2>Code Example (C++)</h2>
+<pre>
+// Selection Sort in C++
+void selectionSort(int arr[], int n) {
+    for(int i = 0; i < n-1; i++) {
+        int minIndex = i;
+        for(int j = i+1; j < n; j++) {
+            if(arr[j] < arr[minIndex])
+                minIndex = j;
+        }
+        int temp = arr[minIndex];
+        arr[minIndex] = arr[i];
+        arr[i] = temp;
+    }
+}
+</pre>
+</section>
+
+<!-- Operations -->
+<section>
+<h2>Operations (Working Mechanism)</h2>
+
+<div class="operation">
+
+<h3>1. Divide the Array</h3>
+<p>
+The array is logically divided into two parts:
+<strong>Sorted part</strong> (initially empty) and <strong>Unsorted part</strong> (initially the entire array).
+</p>
+
+<h3>2. Find the Minimum Element</h3>
+<p>
+From the unsorted portion, the algorithm scans all elements to find the smallest value.
+This is done by comparing elements one by one.
+</p>
+
+<h3>3. Select the Minimum Index</h3>
+<p>
+The index of the smallest element found is stored as <strong>minIndex</strong>.
+This element is the correct smallest value for the current position.
+</p>
+
+<h3>4. Swap with First Unsorted Element</h3>
+<p>
+The minimum element is swapped with the first element of the unsorted part.
+This places the element into its correct sorted position.
+</p>
+
+<h3>5. Reduce the Unsorted Portion</h3>
+<p>
+After swapping, the sorted section grows by one element.
+The algorithm then repeats the same process on the remaining unsorted elements.
+</p>
+
+<h3>6. Insert Operation (Conceptual)</h3>
+<p>
+If a new element is added to the array, Selection Sort must be executed again.
+The algorithm will reselect minimum values to maintain sorted order.
+</p>
+
+<h3>7. Delete Operation (Conceptual)</h3>
+<p>
+After deleting an element, remaining values shift.
+Selection Sort can be applied again to restore the correct ordering.
+</p>
+
+<h3>8. Completion</h3>
+<p>
+The algorithm stops when all elements are placed correctly.
+At this point, the array is fully sorted.
+</p>
+
+</div>
+</section>
+
+<!-- Advantages -->
+<section>
+<h2>Advantages & Disadvantages</h2>
+<ul>
+<li><strong>Advantages:</strong> Simple to understand, fewer swaps than Bubble Sort, easy to implement.</li>
+<li><strong>Disadvantages:</strong> Always O(n²), inefficient for large datasets.</li>
+</ul>
+</section>
+
+<!-- Use Cases -->
+<section>
+<h2>Use Cases</h2>
+<p>
+Selection Sort is suitable for small datasets or when memory write operations are costly
+because it performs minimal swaps.
+</p>
+</section>
+
+<!-- Time Complexity -->
+<section>
+<h2>Time Complexity</h2>
+<table>
+<tr><th>Case</th><th>Time Complexity</th></tr>
+<tr><td>Best Case</td><td>O(n²)</td></tr>
+<tr><td>Average Case</td><td>O(n²)</td></tr>
+<tr><td>Worst Case</td><td>O(n²)</td></tr>
+</table>
+</section>
+
+<!-- Visualization -->
+<section>
+<h2>Visualization</h2>
+<button onclick="window.location='SelectionsortingVisualization.html'">
+    Open Visualization
+</button>
+</section>
+
+</main>
+
+<footer>
+&copy; 2026 DSA Learning Center. All rights reserved.
+</footer>
+
+</body>
+</html>
